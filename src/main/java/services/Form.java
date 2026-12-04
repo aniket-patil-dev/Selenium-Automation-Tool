@@ -1,9 +1,13 @@
+package services;
+
+import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class Form {
+public class Form extends BasePage {
     private static final String F_NAME = "first_name";
     private static final String L_NAME = "last_name";
     private static final String EMAIL = "email";
@@ -26,20 +30,18 @@ public class Form {
     private static final String SUBMIT = "submit-btn";
     private static final String RESET = "reset-btn";
 
-    WebDriver driver;
-    String BASE_URL;
-    String handle;
 
-    public Form(WebDriver driver, String baseURL, String handle) {
-        this.driver = driver;
-        this.BASE_URL = baseURL;
-        this.handle = handle;
+    public Form(WebDriver driver) {
+        super(driver);
     }
 
-    public void fill() {
+    public Form open() {
+        driver.get("http:localhost:5000/form");
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(F_NAME)));
+        return this;
+    }
 
-//        driver.get(BASE_URL + "register");
-        driver.switchTo().window(handle);
+    public void fillForm() {
 
         WebElement fName = driver.findElement(By.id(F_NAME));
         WebElement lName = driver.findElement(By.id(L_NAME));

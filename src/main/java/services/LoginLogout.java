@@ -15,8 +15,9 @@ public class LoginLogout extends BasePage {
         super(driver);
     }
 
-    public void open() {
+    public LoginLogout open() {
         driver.get("http:localhost:5000/login");
+        return this;
     }
 
     public void fillLoginForm(String userName, String password) {
