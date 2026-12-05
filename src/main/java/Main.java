@@ -1,10 +1,7 @@
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import services.Form;
-import services.LoginLogout;
-
-import java.time.Duration;
-
+import services.RegistrationForm;
+import services.LoginPage;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
@@ -14,15 +11,13 @@ public class Main {
         WebDriver driver = new ChromeDriver();
         driver.manage().window().maximize();
 
-
-        LoginLogout l = new LoginLogout(driver);
+        LoginPage l = new LoginPage(driver);
         l.open();
         l.fillLoginForm(userName, password);
 
-        Form f = new Form(driver);
+        RegistrationForm f = new RegistrationForm(driver);
         f.open();
-        f.fillForm();
+//        f.fillForm();
 
-        driver.close();
     }
 }

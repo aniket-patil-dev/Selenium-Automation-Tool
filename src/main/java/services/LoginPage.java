@@ -1,0 +1,46 @@
+package services;
+
+import base.BasePage;
+import config.Config;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+public class LoginPage extends BasePage {
+    private final By userNameId = By.id("username");
+    private final By passwordId = By.id("password");
+    private final By submitBtnId  = By.id("login-btn");
+
+    public LoginPage(WebDriver driver) {
+        super(driver);
+    }
+
+    public LoginPage open() {
+        driver.get(Config.baseURL + "/login");
+        return this;
+    }
+
+    public void enterUserName(String value) {
+        WebElement userNameElement = driver.findElement(userNameId);
+
+        userNameElement.sendKeys(value);
+    }
+
+    public void enterPassword(String password) {
+        WebElement passwordElement = driver.findElement(passwordId);
+        passwordElement.clear();
+        passwordElement.click();
+        passwordElement.sendKeys(password);
+    }
+
+    public void submitForm() {
+        WebElement submitBtnElement = driver.findElement(submitBtnId);
+        submitBtnElement.click();
+    }
+
+    public void fillLoginForm(String userName, String password) {
+        enterUserName(userName);
+        enterPassword(password);
+        submitForm();
+    }
+}
