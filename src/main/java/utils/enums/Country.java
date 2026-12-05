@@ -1,8 +1,14 @@
 package utils.enums;
 
 public enum Country {
-    INDIA,
-    UNITED_STATES,
-    UNITED_KINGDOM,
-    GERMANY
+    INDIA("India"), UNITED_STATES("United States"), UNITED_KINGDOM("United Kingdom"), GERMANY("Germany");
+    private final String label;
+
+    Country(String label) {
+        this.label = label;
+    }
+
+    public String getLabel() {
+        return label;
+    }
 }

@@ -26,6 +26,14 @@ public class BasePage {
         Files.move(srcFile.toPath(), Path.of(ScreenshotPath + "error.png"));
     }
 
+    protected String getText(By locator) {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
+    }
+
+    protected boolean isDisplayed(By locator) {
+        return !driver.findElements(locator).isEmpty() && driver.findElement(locator).isDisplayed();
+    }
+
     public void tearDown() {
         driver.close();
     }

@@ -1,40 +1,36 @@
 package services;
 
 import base.BasePage;
+import config.Config;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import utils.classes.RegistrationData;
 import utils.enums.Country;
 import utils.enums.Gender;
 import utils.enums.Hobby;
-
-import java.io.IOException;
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 public class RegistrationForm extends BasePage {
-    private static final String F_NAME = "first_name";
-    private static final String L_NAME = "last_name";
-    private static final String EMAIL = "email";
-    private static final String PASS = "password";
-    private static final String C_PASS = "confirm_password";
-    private static final String G_MALE = "//*[@id=\"gender-male\"]";
-    private static final String G_FEMALE = "//*[@id=\"gender-female\"]";
-    private static final String G_OTHER = "//*[@id=\"gender-other\"]";
-    private static final String COUNTRY_DD = "country";
-    private static final String C_INDIA = "//*[@id=\"country\"]/option[2]";
-    private static final String C_US = "//*[@id=\"country\"]/option[3]";
-    private static final String C_UK = "//*[@id=\"country\"]/option[4]";
-    private static final String C_GERMANY = "//*[@id=\"country\"]/option[4]";
-    private static final String DOB = "dob";
-    private static final String H_READING = "hobby-reading";
-    private static final String H_SPORTS = "hobby-sports";
-    private static final String H_MUSIC = "hobby-music";
-    private static final String BIO = "bio";
-    private static final String TERMS = "terms";
-    private static final String SUBMIT = "submit-btn";
-    private static final String RESET = "reset-btn";
-    private static final String ERROR = "error";
+    private static final By F_NAME = By.id("first_name");
+    private static final By L_NAME = By.id("last_name");
+    private static final By EMAIL = By.id("email");
+    private static final By PASS = By.id("password");
+    private static final By C_PASS = By.id("confirm_password");
+    private static final By COUNTRY = By.id("country");
+    private static final By DOB = By.id("dob");
+    private static final By BIO = By.id("bio");
+    private static final By TERMS = By.id("terms");
+    private static final By SUBMIT = By.id("submit-btn");
+    private static final By RESET = By.id("reset-btn");
+    private static final By ERROR = By.cssSelector(".error");
+    private static final By SUCCESS_MESSAGE = By.id("success-message");
+    private static final By SUMMARY         = By.id("summary");
 
 
     public RegistrationForm(WebDriver driver) {
@@ -42,138 +38,153 @@ public class RegistrationForm extends BasePage {
     }
 
     public RegistrationForm open() {
-        driver.get("http:localhost:5000/form");
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(F_NAME)));
+        driver.get(Config.baseURL + "/form");
+        wait.until(ExpectedConditions.visibilityOfElementLocated(F_NAME));
         return this;
     }
 
-    public void fillFirstName(String firstName) {
-        WebElement fName = driver.findElement(By.id(F_NAME));
+    public RegistrationForm fillFirstName(String firstName) {
+        WebElement fName = driver.findElement(F_NAME);
         fName.clear();
         fName.click();
         fName.sendKeys(firstName);
+        return this;
     }
 
-    public void fillLastName(String lastName) {
-        WebElement lName = driver.findElement(By.id(L_NAME));
+    public RegistrationForm fillLastName(String lastName) {
+        WebElement lName = driver.findElement(L_NAME);
         lName.clear();
         lName.click();
         lName.sendKeys(lastName);
+        return this;
     }
 
-    public void fillEmail(String emailId) {
-        WebElement email = driver.findElement(By.id(EMAIL));
+    public RegistrationForm fillEmail(String emailId) {
+        WebElement email = driver.findElement(EMAIL);
         email.clear();
         email.click();
         email.sendKeys(emailId);
+        return this;
     }
 
-    public void fillPassword(String password) {
-        WebElement pass = driver.findElement(By.id(PASS));
+    public RegistrationForm fillPassword(String password) {
+        WebElement pass = driver.findElement(PASS);
         pass.clear();
         pass.click();
         pass.sendKeys(password);
+        return this;
     }
 
-    public void fillCPassword(String cPassword) {
-        WebElement cPass = driver.findElement(By.id(C_PASS));
+    public RegistrationForm fillCPassword(String cPassword) {
+        WebElement cPass = driver.findElement(C_PASS);
         cPass.clear();
         cPass.click();
-        cPass.sendKeys("123698745");
+        cPass.sendKeys(cPassword);
+        return this;
     }
 
-    public void fillGender(Gender gender) {
-        WebElement gMale = driver.findElement(By.xpath(G_MALE));
-        WebElement gFemale = driver.findElement(By.xpath(G_FEMALE));
-        WebElement gOther = driver.findElement(By.xpath(G_OTHER));
+    public RegistrationForm fillGender(Gender gender) {
+       driver.findElement(By.id(gender.getId())).click();
+       return this;
+    }
 
-        switch (gender) {
-            case MALE -> gMale.click();
-            case FEMALE -> gFemale.click();
-            case OTHER -> gOther.click();
-            default -> throw new Error("Invalid Gender");
+    public RegistrationForm fillCountry(Country country) {
+        new Select(driver.findElement(COUNTRY)).selectByVisibleText(country.getLabel());
+        return this;
+    }
+
+    public RegistrationForm fillDOB(String dob) {
+        WebElement date = driver.findElement(DOB);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].value = arguments[1];", date, dob);
+        return this;
+    }
+
+    public RegistrationForm fillHobbies(List<Hobby> hobbies) {
+        for(Hobby hobby: hobbies) {
+            driver.findElement(By.id(hobby.getId())).click();
         }
+
+        return this;
     }
 
-    public void fillCountry(Country country) {
-        WebElement countryDD = driver.findElement(By.id(COUNTRY_DD));
-        WebElement cIndia = driver.findElement(By.xpath(C_INDIA));
-        WebElement cUs = driver.findElement(By.xpath(C_US));
-        WebElement cUk = driver.findElement(By.xpath(C_UK));
-        WebElement cGermany = driver.findElement(By.xpath(C_GERMANY));
-
-        countryDD.click();
-        switch (country) {
-            case INDIA -> cIndia.click();
-            case UNITED_STATES -> cUs.click();
-            case UNITED_KINGDOM -> cUk.click();
-            case GERMANY -> cGermany.click();
-            default -> throw new Error("Invalid Country");
-        }
-    }
-
-    public void fillDOB(String dob) {
-        WebElement date = driver.findElement(By.id(DOB));
-        date.sendKeys(dob);
-    }
-
-    public void fillHobbies(ArrayList<Hobby> hobbies) {
-        WebElement hReading = driver.findElement(By.id(H_READING));
-        WebElement hSports = driver.findElement(By.id(H_SPORTS));
-        WebElement hMusic = driver.findElement(By.id(H_MUSIC));
-
-        hobbies.forEach(hobby -> {
-            switch (hobby) {
-                case READING -> hReading.click();
-                case SPORTS -> hSports.click();
-                case MUSIC -> hMusic.click();
-                default -> throw new Error("Invalid hobby");
-            }
-        });
-    }
-
-    public void fillBio(String bio) {
-        WebElement bioElement = driver.findElement(By.id(BIO));
+    public RegistrationForm fillBio(String bio) {
+        WebElement bioElement = driver.findElement(BIO);
         bioElement.click();
         bioElement.sendKeys(bio);
+        return this;
     }
 
-    public void acceptTerms() {
-        WebElement terms = driver.findElement(By.id(TERMS));
-        terms.click();
+    public RegistrationForm acceptTerms() {
+        driver.findElement(TERMS).click();
+        return this;
     }
 
-    public void submitForm() {
-        WebElement submit = driver.findElement(By.id(SUBMIT));
-        submit.click();
+    public RegistrationForm submitForm() {
+        driver.findElement(SUBMIT).click();
+        return this;
     }
 
-    public void resetForm() {
-        WebElement reset = driver.findElement(By.id(RESET));
-        reset.click();
+    public RegistrationForm resetForm() {
+        driver.findElement(RESET).click();
+        return this;
     }
 
-    public void checkErrors() throws IOException {
-        WebElement errors = driver.findElement(By.className(ERROR));
-        if (errors.isDisplayed()) {
-            new BasePage(driver).takeScreenshot();
+    public RegistrationForm fillFormSuccess(RegistrationData d) {
+
+
+        //TODO: check table is visible after successful login
+
+        return this;
+    }
+
+    public RegistrationForm fillFormFail(RegistrationData d) {
+        return fillFirstName(d.firstName())
+            .fillFirstName(d.lastName())
+            .fillEmail(d.email())
+            .fillPassword(d.password())
+            .fillCPassword(d.confirmPassword())
+            .fillGender(d.gender())
+            .fillCountry(d.country())
+            .fillDOB(d.dob())
+            .fillHobbies(d.hobbies())
+            .fillBio(d.bio());
+    }
+
+    public RegistrationForm register(RegistrationData d) {
+        return fillFormSuccess(d).acceptTerms().submitForm();
+    }
+
+    private void waitForResult() {
+        wait.until(driver -> isSuccessDisplayed() || !getFieldErrors().isEmpty());
+    }
+
+    private boolean isSuccessDisplayed() {
+        return isDisplayed(SUCCESS_MESSAGE);
+    }
+
+    private String getSuccessMessage() {
+        return getText(SUCCESS_MESSAGE);
+    }
+
+    public boolean isSummaryDisplayed() {
+        return isDisplayed(SUMMARY);
+    }
+
+    public String getSubmittedValue(String key) {
+        return getText(By.id("out-" + key));
+    }
+
+    public Map<String, String> getFieldErrors() {
+        Map<String, String> errors = new LinkedHashMap<>();
+
+        for(WebElement el: driver.findElements(ERROR)) {
+            String text = el.getText().trim();
+
+            if (!text.isEmpty()) {
+                errors.put(el.getAttribute("id").replace("err-", ""), text);
+            }
         }
-    }
 
-    public void fillForm(String fName, String LName, String email, String password, String cPassword, Gender gender,
-        Country country, String dob, ArrayList<Hobby> hobbies, String bio) throws IOException {
-        fillFirstName(fName);
-        fillLastName(LName);
-        fillEmail(email);
-        fillPassword(password);
-        fillCPassword(cPassword);
-        fillGender(gender);
-        fillCountry(country);
-        fillDOB(dob);
-        fillHobbies(hobbies);
-        fillBio(bio);
-        acceptTerms();
-        submitForm();
-        checkErrors();
+        return errors;
     }
 }

@@ -13,7 +13,7 @@ public class Main {
 
         LoginPage l = new LoginPage(driver);
         l.open();
-        l.fillLoginForm(userName, password);
+        l.fillLoginFormPass(userName, password);
 
         RegistrationForm f = new RegistrationForm(driver);
         f.open();

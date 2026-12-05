@@ -38,9 +38,19 @@ public class LoginPage extends BasePage {
         submitBtnElement.click();
     }
 
-    public void fillLoginForm(String userName, String password) {
+    public Dashboard fillLoginFormPass(String userName, String password) {
         enterUserName(userName);
         enterPassword(password);
         submitForm();
+
+        return new Dashboard(driver);
+    }
+
+    public LoginPage fillLoginFormFail(String userName, String password) {
+        enterUserName(userName);
+        enterPassword(password);
+        submitForm();
+
+        return this;
     }
 }
