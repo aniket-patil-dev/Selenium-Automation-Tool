@@ -10,6 +10,7 @@ public class LoginPage extends BasePage {
     private final By userNameId = By.id("username");
     private final By passwordId = By.id("password");
     private final By submitBtnId  = By.id("login-btn");
+    private final By errorMSG = By.id("login-error");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -52,5 +53,14 @@ public class LoginPage extends BasePage {
         submitForm();
 
         return this;
+    }
+
+    public boolean isErrorDisplayed() {
+        WebElement message = driver.findElement(errorMSG);
+        return message.isDisplayed();
+    }
+
+    public String getErrorMessage() {
+        return getText(errorMSG);
     }
 }

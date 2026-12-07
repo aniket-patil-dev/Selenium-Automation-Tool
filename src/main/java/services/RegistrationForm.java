@@ -30,7 +30,7 @@ public class RegistrationForm extends BasePage {
     private static final By RESET = By.id("reset-btn");
     private static final By ERROR = By.cssSelector(".error");
     private static final By SUCCESS_MESSAGE = By.id("success-message");
-    private static final By SUMMARY         = By.id("summary");
+    private static final By SUMMARY = By.id("summary");
 
 
     public RegistrationForm(WebDriver driver) {
@@ -129,40 +129,45 @@ public class RegistrationForm extends BasePage {
         return this;
     }
 
-    public RegistrationForm fillFormSuccess(RegistrationData d) {
-
-
-        //TODO: check table is visible after successful login
-
-        return this;
-    }
-
-    public RegistrationForm fillFormFail(RegistrationData d) {
+    public RegistrationForm fillForm(RegistrationData d) {
         return fillFirstName(d.firstName())
-            .fillFirstName(d.lastName())
-            .fillEmail(d.email())
-            .fillPassword(d.password())
-            .fillCPassword(d.confirmPassword())
-            .fillGender(d.gender())
-            .fillCountry(d.country())
-            .fillDOB(d.dob())
-            .fillHobbies(d.hobbies())
-            .fillBio(d.bio());
+                .fillLastName(d.lastName())
+                .fillEmail(d.email())
+                .fillPassword(d.password())
+                .fillCPassword(d.confirmPassword())
+                .fillGender(d.gender())
+                .fillCountry(d.country())
+                .fillDOB(d.dob())
+                .fillHobbies(d.hobbies())
+                .fillBio(d.bio());
     }
+
+//    public RegistrationForm fillFormFail(RegistrationData d) {
+//        return fillFirstName(d.firstName())
+//            .fillLastName(d.lastName())
+//            .fillEmail(d.email())
+//            .fillPassword(d.password())
+//            .fillCPassword(d.confirmPassword())
+//            .fillGender(d.gender())
+//            .fillCountry(d.country())
+//            .fillDOB(d.dob())
+//            .fillHobbies(d.hobbies())
+//            .fillBio(d.bio());
+//    }
 
     public RegistrationForm register(RegistrationData d) {
-        return fillFormSuccess(d).acceptTerms().submitForm();
+        return fillForm(d).acceptTerms().submitForm();
     }
 
     private void waitForResult() {
         wait.until(driver -> isSuccessDisplayed() || !getFieldErrors().isEmpty());
     }
 
-    private boolean isSuccessDisplayed() {
+    public boolean isSuccessDisplayed() {
         return isDisplayed(SUCCESS_MESSAGE);
     }
 
-    private String getSuccessMessage() {
+    public String getSuccessMessage() {
         return getText(SUCCESS_MESSAGE);
     }
 
@@ -184,6 +189,8 @@ public class RegistrationForm extends BasePage {
                 errors.put(el.getAttribute("id").replace("err-", ""), text);
             }
         }
+
+        System.out.println(errors);
 
         return errors;
     }

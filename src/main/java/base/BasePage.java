@@ -31,7 +31,7 @@ public class BasePage {
     }
 
     protected boolean isDisplayed(By locator) {
-        return !driver.findElements(locator).isEmpty() && driver.findElement(locator).isDisplayed();
+        return driver.findElement(locator).isDisplayed();
     }
 
     public void tearDown() {
