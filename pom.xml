@@ -31,6 +31,12 @@
             <version>5.13.0</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <version>1.13.0</version> <!-- Match your JUnit Platform version -->
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
 </project>

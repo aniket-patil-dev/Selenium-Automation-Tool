@@ -10,7 +10,7 @@ public abstract class BaseTest {
     void setUp() {
         driver = new ChromeDriver();
 //        driver.manage().window().fullscreen();
-    }
+        }
 
     @AfterEach
     void tearDown() {

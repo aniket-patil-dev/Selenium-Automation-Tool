@@ -142,19 +142,6 @@ public class RegistrationForm extends BasePage {
                 .fillBio(d.bio());
     }
 
-//    public RegistrationForm fillFormFail(RegistrationData d) {
-//        return fillFirstName(d.firstName())
-//            .fillLastName(d.lastName())
-//            .fillEmail(d.email())
-//            .fillPassword(d.password())
-//            .fillCPassword(d.confirmPassword())
-//            .fillGender(d.gender())
-//            .fillCountry(d.country())
-//            .fillDOB(d.dob())
-//            .fillHobbies(d.hobbies())
-//            .fillBio(d.bio());
-//    }
-
     public RegistrationForm register(RegistrationData d) {
         return fillForm(d).acceptTerms().submitForm();
     }
